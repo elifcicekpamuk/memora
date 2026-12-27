@@ -221,3 +221,26 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Memora local-only files
+.venv/
+*.py[cod]
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+.memora/
+.env.*
+*.zip
+android/local.properties
+android/key.properties
+*.jks
+*.keystore
+.dart_tool/
+.idea/
+*.iml
+
+!/lib/
+!/lib/**
+.flutter-plugins-dependencies
