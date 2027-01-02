@@ -93,3 +93,15 @@ See [MEMORA_SETUP.md](MEMORA_SETUP.md) for Turkish setup instructions.
 ## Measure local retrieval
 
 After model setup run `python backend/evaluate.py`. Nine Turkish queries each have one expected tile in the bundled grid. The JSON reports each rank, the proportion in the top one and top three, median caption-plus-embedding seconds per tile and median query embedding plus ranking milliseconds. Model loading time is included if cold. Record hardware and model versions when comparing runs. This tiny sanity check cannot estimate accuracy on personal galleries. CI uses synthetic vectors to check the evaluator only.
+
+### Ranking cost without model installation
+
+Run `python backend/bench_rank.py` after installing the backend requirements. On a shared AMD EPYC 9V74 host, three passes gave these median times for JSON decoding, dot products and sorting the top 30 results.
+
+| Rows | Median |
+| ---: | ---: |
+| 100 | 60.3 ms |
+| 1,000 | 541.0 ms |
+| 10,000 | 6,560.7 ms |
+
+The benchmark repeats 100 deterministic 1,024-dimensional vectors to bound input memory. It excludes photo analysis, model inference and SQLite reads. At 10,000 rows even this isolated step took several seconds. A useful next experiment is to compare packed vectors against repeated JSON decoding.
