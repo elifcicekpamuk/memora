@@ -2,6 +2,12 @@
 
 A privacy-oriented AI photo gallery that helps you rediscover memories using natural-language search. Mimo is its illustrated companion.
 
+## Try it without installing models
+
+Download the repository ZIP, extract it and open [demo.html](demo.html) beside the assets directory. Try “kedi” or “deniz”. This offline preview filters nine tagged tiles without uploading anything. It does not run AI.
+
+For the Flutter UI, download the memora-web artifact from a successful [CI run](https://github.com/elifcicekpamuk/memora/actions/workflows/ci.yml), extract it and run `python -m http.server 8000 --bind 127.0.0.1` there. Open http://127.0.0.1:8000. Full semantic search needs the backend below.
+
 ## Overview
 
 Memora combines Flutter with a local Python backend, Ollama and SQLite:
