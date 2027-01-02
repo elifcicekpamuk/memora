@@ -89,3 +89,7 @@ Backend tests mock the model responses and cover index reuse, similarity ranking
 - Demo photos and Mimo are generated assets; no personal photos, model files or local indexes should be committed.
 
 See [MEMORA_SETUP.md](MEMORA_SETUP.md) for Turkish setup instructions.
+
+## Measure local retrieval
+
+After model setup run `python backend/evaluate.py`. Nine Turkish queries each have one expected tile in the bundled grid. The JSON reports each rank, the proportion in the top one and top three, median caption-plus-embedding seconds per tile and median query embedding plus ranking milliseconds. Model loading time is included if cold. Record hardware and model versions when comparing runs. This tiny sanity check cannot estimate accuracy on personal galleries. CI uses synthetic vectors to check the evaluator only.
