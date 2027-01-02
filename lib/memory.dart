@@ -1,5 +1,3 @@
-import 'package:latlong2/latlong.dart';
-
 class Memory {
   final String id, title, city, category, content, mood;
   final DateTime date;
@@ -8,7 +6,8 @@ class Memory {
   const Memory({required this.id, required this.title, required this.city,
     required this.category, required this.content, required this.mood,
     required this.date, required this.lat, required this.lng, required this.rating});
-  LatLng get point => LatLng(lat, lng);
+  ({double latitude, double longitude}) get point =>
+      (latitude: lat, longitude: lng);
   Map<String, dynamic> toJson() => {'id':id,'title':title,'city':city,
     'category':category,'content':content,'mood':mood,'date':date.toIso8601String(),
     'lat':lat,'lng':lng,'rating':rating};
